@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "mitfahrboerse",
+      "component": "designed/Mitfahrboerse",
+      "title": "Mitfahrboerse",
+      "endpoints": [
+        {
+          "entity": "spiele",
+          "op": "list",
+          "fields": [
+            "mannschaft",
+            "gegner",
+            "spielbeginn",
+            "spielort_ort"
+          ],
+          "scope": "r.v_spielbeginn >= now()",
+          "scope_description": "Datum und Uhrzeit des Spiels ab jetzt"
+        },
+        {
+          "entity": "fahrtangebote",
+          "op": "list",
+          "fields": [
+            "spiel",
+            "fahrer_vorname",
+            "fahrer_nachname",
+            "telefon",
+            "email",
+            "abfahrtsort",
+            "freie_plaetze"
+          ]
+        },
+        {
+          "entity": "fahrtangebote",
+          "op": "create",
+          "fields": [
+            "spiel",
+            "fahrer_vorname",
+            "fahrer_nachname",
+            "telefon",
+            "telefon_verbergen",
+            "email",
+            "abfahrtsort",
+            "freie_plaetze",
+            "mitgliedsnummer_pruefung"
+          ],
+          "typed": [
+            "fahrer_vorname",
+            "telefon",
+            "telefon_verbergen",
+            "email",
+            "abfahrtsort",
+            "freie_plaetze",
+            "mitgliedsnummer_pruefung"
+          ]
+        }
+      ]
+    }
+  ]
+}
