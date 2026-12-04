@@ -1,0 +1,25 @@
+{
+  "SpieleDialog.tsx": {
+    "mannschaft": "z. B. Herren 1",
+    "gegner": "z. B. TSV Musterstadt",
+    "spielbeginn": "Wann beginnt das Spiel?",
+    "spielort_strasse": "z. B. Sportplatzweg",
+    "spielort_hausnummer": "z. B. 12a",
+    "spielort_plz": "z. B. 80331",
+    "spielort_ort": "z. B. München"
+  },
+  "MitgliederDialog.tsx": {
+    "mitgliedsnummer": "z. B. M-2026-001",
+    "mitglied_vorname": "z. B. Anna",
+    "mitglied_nachname": "z. B. Müller"
+  },
+  "FahrtangeboteDialog.tsx": {
+    "spiel": "Zu welchem Spiel?",
+    "fahrer_vorname": "z. B. Anna",
+    "fahrer_nachname": "z. B. Müller",
+    "email": "z. B. anna@beispiel.de",
+    "abfahrtsort": "z. B. Hauptbahnhof Köln",
+    "freie_plaetze": "z. B. 3",
+    "mitgliedsnummer_pruefung": "z. B. M-12345"
+  }
+}

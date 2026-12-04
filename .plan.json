@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Elternverein bekommt eine öffentliche Mitfahrbörse für Auswärtsspiele der Jugendmannschaften. Mitglieder tragen ohne Login ein Fahrtangebot ein: Name, Telefonnummer, E-Mail, Spiel aus der Spielliste, Abfahrtsort, freie Plätze und ihre Mitgliedsnummer. Das Angebot wird nur gespeichert, wenn die Mitgliedsnummer zu einem Mitglied passt. Die Liste aller Angebote ist öffentlich sichtbar mit Name, Telefon und E-Mail. Wer das ankreuzt, dessen Telefonnummer wird nicht angezeigt. Spiele, die vorbei sind, erscheinen nicht mehr.",
+    "outside_users": [
+      {
+        "who": "Mitglieder des Elternvereins (Eltern)",
+        "does": "tragen ihr Fahrtangebot mit Mitgliedsnummer ein und sehen die Angebote zu kommenden Spielen, um sich direkt zu melden"
+      }
+    ],
+    "roles": [
+      "Vereinsvorstand (verwaltet Spiele und Mitglieder)",
+      "Mitglieder (Eltern, die fahren oder mitfahren)"
+    ],
+    "main_tasks": [
+      "Spiele pflegen",
+      "Mitglieder mit Mitgliedsnummer pflegen",
+      "Fahrtangebote eintragen und einsehen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Vereinsvorstand",
+        "role": "administrator",
+        "apps": [
+          "spiele",
+          "mitglieder",
+          "fahrtangebote"
+        ]
+      },
+      {
+        "persona": "Schriftführer, pflegt Spiele",
+        "role": "datenverarbeitung",
+        "apps": [
+          "spiele",
+          "fahrtangebote"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "mitfahrboerse",
+      "purpose": "Mitglieder wählen ein kommendes Spiel aus der Spielliste und tragen ihr Fahrtangebot ein: Name, Telefon, E-Mail, Abfahrtsort, freie Plätze und Mitgliedsnummer. Gespeichert wird nur bei passender Mitgliedsnummer. Die Liste der Angebote ist für alle sichtbar; wer die Telefonnummer verbergen will, kreuzt das an und seine Nummer wird nicht angezeigt. Vergangene Spiele werden nicht mehr angeboten.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "spiele",
+          "columns": [
+            "mannschaft",
+            "gegner",
+            "spielbeginn",
+            "spielort_ort"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "spielbeginn",
+                "op": "gte",
+                "value": {
+                  "rel": "now"
+                }
+              }
+            ]
+          },
+          "max_records": null
+        },
+        {
+          "entity": "fahrtangebote",
+          "columns": [
+            "spiel",
+            "fahrer_vorname",
+            "fahrer_nachname",
+            "telefon",
+            "email",
+            "abfahrtsort",
+            "freie_plaetze"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "fahrtangebote",
+          "fields": {
+            "spiel": "picked",
+            "fahrer_vorname": "user",
+            "fahrer_nachname": "user",
+            "telefon": "user",
+            "telefon_verbergen": "user",
+            "email": "user",
+            "abfahrtsort": "user",
+            "freie_plaetze": "user",
+            "mitgliedsnummer_pruefung": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "fahrtangebote",
+        "fields": [
+          {
+            "key": "fahrer_vorname",
+            "required": true
+          },
+          {
+            "key": "fahrer_nachname",
+            "required": true
+          },
+          {
+            "key": "telefon",
+            "required": true
+          },
+          {
+            "key": "telefon_verbergen",
+            "required": false
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "abfahrtsort",
+            "required": true
+          },
+          {
+            "key": "freie_plaetze",
+            "required": true
+          },
+          {
+            "key": "mitgliedsnummer_pruefung",
+            "required": true
+          }
+        ],
+        "linkRef": null,
+        "shownRef": "spiel",
+        "subject": {
+          "entity": "spiele",
+          "parentRef": null,
+          "mode": "all",
+          "conditions": [],
+          "maxRecords": null,
+          "title": "gegner",
+          "body": [
+            "mannschaft",
+            "spielort_ort"
+          ],
+          "scopedByDoor": false
+        },
+        "keyField": null,
+        "deviceFields": [],
+        "entries": {
+          "columns": [
+            "fahrer_vorname",
+            "fahrer_nachname",
+            "telefon",
+            "email",
+            "abfahrtsort",
+            "freie_plaetze"
+          ],
+          "by": "shown",
+          "ref": "spiel"
+        },
+        "reads": {
+          "spiele": [],
+          "fahrtangebote": [
+            "spiel"
+          ]
+        },
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `mitfahrboerse`\nMitglieder wählen ein kommendes Spiel aus der Spielliste und tragen ihr Fahrtangebot ein: Name, Telefon, E-Mail, Abfahrtsort, freie Plätze und Mitgliedsnummer. Gespeichert wird nur bei passender Mitgliedsnummer. Die Liste der Angebote ist für alle sichtbar; wer die Telefonnummer verbergen will, kreuzt das an und seine Nummer wird nicht angezeigt. Vergangene Spiele werden nicht mehr angeboten.\n\n## Your hook — import it, never rebuild what it owns\n`import { useMitfahrboersePage } from '@/lib/journey/pages/Mitfahrboerse';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useMitfahrboersePage();` — `page.state`: loading · unavailable · missing-link · open · sent\n- `fahrtangebote` — `page.forms.fahrtangebote`: `<Bound form={…} name=\"…\" />` for `fahrer_vorname`, `fahrer_nachname`, `telefon`, `telefon_verbergen`, `email`, `abfahrtsort`, `freie_plaetze`, `mitgliedsnummer_pruefung`\n  - `spiel`: a choice of `spiele` — `<ChoiceGroup {...page.pick('fahrtangebote', 'spiel')!} />`\n- shows `spiele` (`page.lists.spiele.records`, columns `mannschaft`, `gegner`, `spielbeginn`, `spielort_ort`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- shows `fahrtangebote` (`page.lists.fahrtangebote.records`, columns `spiel`, `fahrer_vorname`, `fahrer_nachname`, `telefon`, `email`, `abfahrtsort`, `freie_plaetze`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "mitgliedsnummer-pruefen",
+      "purpose": "Läuft beim Anlegen eines Fahrtangebots über die öffentliche Seite. Vergleicht die eingegebene Mitgliedsnummer mit den Mitgliedsnummern der Mitglieder. Passt sie zu keinem Mitglied, wird das Angebot wieder gelöscht und taucht nirgends auf. Das Angebot eines Mitglieds bleibt unverändert."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Spiele und Mitglieder pflegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Übersicht aller Angebote intern durchsuchen",
+      "feature": "search_filter"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Kommende Spiele mit Anzahl Fahrtangebote und freien Plätzen",
+      "Neueste Fahrtangebote",
+      "Spiele ohne Fahrtangebot"
+    ],
+    "hints": [
+      "Mitgliedsnummern müssen bei den Mitgliedern gepflegt sein, sonst wird kein Angebot gespeichert",
+      "Vergangene Spiele werden öffentlich ausgeblendet, bleiben intern erhalten"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

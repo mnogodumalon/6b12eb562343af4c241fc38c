@@ -1,0 +1,28 @@
+{
+  "pages": {
+    "en": {
+      "Aktuell sind keine kommenden Spiele eingetragen.": "No upcoming games are currently entered.",
+      "Alle kommenden Spiele haben ein Fahrtangebot.": "All upcoming games have a ride offer.",
+      "Alles abgedeckt": "All covered",
+      "Bei allen kommenden Spielen": "For all upcoming games",
+      "Fahrt anbieten": "Offer a ride",
+      "Fahrt eintragen": "Add ride",
+      "Freie Plätze": "Free seats",
+      "Kommende Spiele ohne Mitfahrgelegenheit": "Upcoming games without a ride share",
+      "Mitfahrbörse für Mitglieder": "Ride share board for members",
+      "Neueste Fahrtangebote": "Latest ride offers",
+      "Noch keine Fahrt": "No ride yet",
+      "Noch keine Fahrtangebote eingegangen.": "No ride offers received yet.",
+      "Nächstes Spiel: {0} am {1} — alle kommenden Spiele haben ein Fahrtangebot.": "Next game: {0} on {1} — all upcoming games have a ride offer.",
+      "Nächstes Spiel: {0} am {1}. Noch ohne Fahrt: {2}.": "Next game: {0} on {1}. Still without a ride: {2}.",
+      "Ohne Fahrtangebot": "No ride offer",
+      "Spiel anlegen": "Create game",
+      "Spiele ohne Fahrtangebot": "Games without a ride offer",
+      "Vorbei": "Past",
+      "ohne Fahrtangebot — als Nächstes": "no ride offer — next up",
+      "{0} Angebote · {1} freie Plätze": "{0} offers · {1} free seats",
+      "{0} Plätze": "{0} seats"
+    }
+  },
+  "v": 1
+}
